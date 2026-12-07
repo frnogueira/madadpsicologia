@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import faviconImg from '../assets/images/favicon_om_1785686650133.jpg';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Madad Psicologia | Alyssandra Rebello',
+  description = 'Landing page oficial da clínica Madad Psicologia, guiada por Alyssandra Rebello (CRP-03/32119).',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/jpeg" href={faviconImg.src} />
+    <link rel="shortcut icon" href={faviconImg.src} />
+    <script is:inline>
+      (function () {
+        try {
+          var _fetch = window.fetch ? window.fetch.bind(window) : undefined;
+          Object.defineProperty(window, 'fetch', {
+            get: function () {
+              return _fetch;
+            },
+            set: function (v) {
+              _fetch = v;
+            },
+            configurable: true,
+            enumerable: true,
+          });
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen font-sans bg-[#FAFAF8] text-[#3A403D] selection:bg-[#89A397] selection:text-white antialiased">
+    <slot />
+
+    <script>
+      // Smooth scroll with fixed-header offset
+      document.querySelectorAll<HTMLElement>('[data-scroll-to]').forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+          const targetId = trigger.dataset.scrollTo;
+          if (!targetId) return;
+          const element = document.getElementById(targetId);
+          if (!element) return;
+
+          event.preventDefault();
+          const offset = 80;
+          const bodyRect = document.body.getBoundingClientRect().top;
+          const elementRect = element.getBoundingClientRect().top;
+          const elementPosition = elementRect - bodyRect;
+          const offsetPosition = elementPosition - offset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth',
+          });
+
+          document.dispatchEvent(new CustomEvent('close-mobile-menu'));
+        });
+      });
+
+      // Scroll-triggered reveal animations
+      const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -60px 0px', threshold: 0.05 }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,189 @@
+---
+import Icon from './Icon.astro';
+import { FAQ_CATEGORIES, FAQ_DATA, SITE_INFO } from '../data/site';
+---
+
+<section id="faq" class="py-20 md:py-28 bg-[#F9F8F6] relative border-t border-stone-200/60">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+      <h2 class="font-serif text-3xl sm:text-4xl text-[#2C332D] tracking-tight">
+        Perguntas Frequentes (FAQ)
+      </h2>
+      <p class="text-[#5C6661] text-base leading-relaxed">
+        Respostas transparentes e objetivas para as principais questões antes de iniciar seu processo terapêutico.
+      </p>
+    </div>
+
+    <!-- Campo de Busca e Filtros -->
+    <div class="mb-10 space-y-4 max-w-2xl mx-auto">
+      <div class="relative">
+        <Icon name="search" size={16} class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#89A397]" />
+        <input
+          id="faq-search-input"
+          type="text"
+          placeholder="Digite sua dúvida (ex: primeira consulta, online, tempo...)"
+          aria-label="Buscar perguntas frequentes"
+          class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-stone-200 text-sm text-[#3A403D] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#89A397]/30 focus:border-[#89A397] transition-all shadow-xs"
+        />
+      </div>
+
+      <div id="faq-category-list" class="flex flex-wrap items-center justify-center gap-2 pt-2">
+        {FAQ_CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            data-faq-category={cat}
+            class={`faq-category-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+              cat === 'Todos'
+                ? 'bg-[#89A397] text-white shadow-xs'
+                : 'bg-white text-[#5C6661] hover:text-[#2C332D] border border-stone-200 hover:border-stone-300'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Lista de FAQs Accordion -->
+    <div id="faq-items-list" class="space-y-4 max-w-3xl mx-auto">
+      {FAQ_DATA.map((item) => (
+        <div
+          class="faq-item rounded-2xl border transition-all duration-200 bg-white border-stone-200 hover:border-stone-300"
+          data-faq-id={item.id}
+          data-category={item.category}
+          data-search={`${item.question} ${item.answer}`.toLowerCase()}
+        >
+          <button
+            type="button"
+            class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+            aria-expanded="false"
+          >
+            <span class="font-serif font-medium text-base sm:text-lg text-[#2C332D]">
+              {item.question}
+            </span>
+            <div class="faq-chevron w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 bg-stone-100 text-[#5C6661]">
+              <Icon name="chevron-down" size={16} class="w-4 h-4" />
+            </div>
+          </button>
+          <div class="faq-answer hidden px-6 pb-6 pt-1 border-t border-stone-100 text-[#5C6661] text-sm leading-relaxed">
+            <p>{item.answer}</p>
+          </div>
+        </div>
+      ))}
+
+      <div id="faq-empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-stone-200 p-6 space-y-3">
+        <p class="text-[#5C6661] text-sm">
+          Nenhuma pergunta encontrada para sua pesquisa.
+        </p>
+        <a
+          href={SITE_INFO.whatsappFaqLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-xs font-semibold text-[#89A397] hover:underline"
+        >
+          <Icon name="message-circle" size={14} />
+          Tirar dúvida diretamente pelo WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const searchInput = document.getElementById('faq-search-input') as HTMLInputElement | null;
+  const categoryButtons = document.querySelectorAll<HTMLButtonElement>('.faq-category-btn');
+  const faqItems = document.querySelectorAll<HTMLElement>('.faq-item');
+  const emptyState = document.getElementById('faq-empty-state');
+
+  let selectedCategory = 'Todos';
+  let searchQuery = '';
+  let openFaqId: string | null = null;
+
+  const activeCategoryClasses = ['bg-[#89A397]', 'text-white', 'shadow-xs'];
+  const inactiveCategoryClasses = [
+    'bg-white',
+    'text-[#5C6661]',
+    'hover:text-[#2C332D]',
+    'border',
+    'border-stone-200',
+    'hover:border-stone-300',
+  ];
+
+  const renderCategories = () => {
+    categoryButtons.forEach((btn) => {
+      const isSelected = btn.dataset.faqCategory === selectedCategory;
+      if (isSelected) {
+        btn.classList.remove(...inactiveCategoryClasses);
+        btn.classList.add(...activeCategoryClasses);
+      } else {
+        btn.classList.remove(...activeCategoryClasses);
+        btn.classList.add(...inactiveCategoryClasses);
+      }
+    });
+  };
+
+  const filterFaqs = () => {
+    let visibleCount = 0;
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+
+    faqItems.forEach((item) => {
+      const itemCategory = item.dataset.category || '';
+      const itemSearch = item.dataset.search || '';
+      const matchesCategory = selectedCategory === 'Todos' || itemCategory === selectedCategory;
+      const matchesSearch = !normalizedQuery || itemSearch.includes(normalizedQuery);
+      const isVisible = matchesCategory && matchesSearch;
+
+      item.classList.toggle('hidden', !isVisible);
+      if (isVisible) visibleCount += 1;
+    });
+
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+  };
+
+  const renderAccordion = () => {
+    faqItems.forEach((item) => {
+      const isOpen = item.dataset.faqId === openFaqId;
+      const toggleBtn = item.querySelector<HTMLButtonElement>('.faq-toggle');
+      const answerEl = item.querySelector<HTMLElement>('.faq-answer');
+      const chevronEl = item.querySelector<HTMLElement>('.faq-chevron');
+
+      item.classList.toggle('border-[#89A397]', isOpen);
+      item.classList.toggle('shadow-sm', isOpen);
+      item.classList.toggle('border-stone-200', !isOpen);
+      item.classList.toggle('hover:border-stone-300', !isOpen);
+
+      toggleBtn?.setAttribute('aria-expanded', String(isOpen));
+      answerEl?.classList.toggle('hidden', !isOpen);
+
+      if (chevronEl) {
+        chevronEl.classList.toggle('bg-[#89A397]', isOpen);
+        chevronEl.classList.toggle('text-white', isOpen);
+        chevronEl.classList.toggle('rotate-180', isOpen);
+        chevronEl.classList.toggle('bg-stone-100', !isOpen);
+        chevronEl.classList.toggle('text-[#5C6661]', !isOpen);
+      }
+    });
+  };
+
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedCategory = btn.dataset.faqCategory || 'Todos';
+      renderCategories();
+      filterFaqs();
+    });
+  });
+
+  searchInput?.addEventListener('input', (event) => {
+    searchQuery = (event.target as HTMLInputElement).value;
+    filterFaqs();
+  });
+
+  faqItems.forEach((item) => {
+    const toggleBtn = item.querySelector<HTMLButtonElement>('.faq-toggle');
+    toggleBtn?.addEventListener('click', () => {
+      const id = item.dataset.faqId || null;
+      openFaqId = openFaqId === id ? null : id;
+      renderAccordion();
+    });
+  });
+</script>

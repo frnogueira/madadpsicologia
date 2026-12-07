@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { SITE_INFO } from '../data/site';
+---
+
+<section class="py-24 px-6 relative overflow-hidden bg-[#89A397]">
+  <div
+    class="absolute inset-0 opacity-10"
+    style="background-image: radial-gradient(#ffffff 2px, transparent 2px); background-size: 30px 30px;"
+  ></div>
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <h2 class="text-3xl md:text-5xl font-serif text-white mb-6">
+      Dê o primeiro passo rumo ao seu bem-estar.
+    </h2>
+    <p class="text-white/80 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+      Cuidar da mente é cuidar da vida. Agende sua sessão e comece hoje mesmo a sua jornada de transformação e autoconhecimento.
+    </p>
+    <a
+      href={SITE_INFO.whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex px-8 py-4 rounded-full bg-white text-[#89A397] font-semibold text-lg hover:bg-[#FAFAF8] transition-all hover:shadow-xl hover:scale-105 items-center gap-2"
+    >
+      <Icon name="message-circle" size={22} />
+      Agendar minha sessão
+    </a>
+  </div>
+</section>

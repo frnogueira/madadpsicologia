@@ -1,0 +1,121 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SITE_INFO } from '../data/site';
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-6"
+>
+  <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+    <!-- Logo -->
+    <a
+      href="#inicio"
+      data-scroll-to="inicio"
+      class="flex items-center gap-3 cursor-pointer group"
+    >
+      <Logo size="md" variant="colored" />
+      <div class="flex flex-col">
+        <span class="font-serif text-xl font-medium leading-tight">{SITE_INFO.brandName}</span>
+        <span class="text-[10px] uppercase tracking-widest text-[#6C7A74]">{SITE_INFO.psychologistName}</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
+      <button type="button" data-scroll-to="inicio" class="text-sm font-medium text-[#6C7A74] hover:text-[#3A403D] transition-colors cursor-pointer">Início</button>
+      <button type="button" data-scroll-to="sobre" class="text-sm font-medium text-[#6C7A74] hover:text-[#3A403D] transition-colors cursor-pointer">Sobre</button>
+      <button type="button" data-scroll-to="abordagem" class="text-sm font-medium text-[#6C7A74] hover:text-[#3A403D] transition-colors cursor-pointer">Abordagem</button>
+      <button type="button" data-scroll-to="faq" class="text-sm font-medium text-[#6C7A74] hover:text-[#3A403D] transition-colors cursor-pointer">FAQ</button>
+      <button type="button" data-scroll-to="contato" class="text-sm font-medium text-[#6C7A74] hover:text-[#3A403D] transition-colors cursor-pointer">Localização & Contato</button>
+      <a
+        href={SITE_INFO.whatsappLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-6 py-2.5 rounded-full bg-[#89A397] text-white text-sm font-medium hover:bg-[#728A7F] transition-all hover:shadow-lg flex items-center gap-2"
+      >
+        Agendar Sessão
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="md:hidden text-[#3A403D] p-2 cursor-pointer"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span id="mobile-icon-menu">
+        <Icon name="menu" size={24} />
+      </span>
+      <span id="mobile-icon-close" class="hidden">
+        <Icon name="x" size={24} />
+      </span>
+    </button>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div
+    id="mobile-nav"
+    class="hidden absolute top-full left-0 right-0 bg-white shadow-lg border-t border-gray-100 p-6 flex-col gap-4 md:hidden"
+  >
+    <button type="button" data-scroll-to="inicio" class="text-left py-2 text-[#6C7A74] hover:text-[#89A397] cursor-pointer">Início</button>
+    <button type="button" data-scroll-to="sobre" class="text-left py-2 text-[#6C7A74] hover:text-[#89A397] cursor-pointer">Sobre a Psicóloga</button>
+    <button type="button" data-scroll-to="abordagem" class="text-left py-2 text-[#6C7A74] hover:text-[#89A397] cursor-pointer">Como Funciona</button>
+    <button type="button" data-scroll-to="faq" class="text-left py-2 text-[#6C7A74] hover:text-[#89A397] cursor-pointer">Perguntas Frequentes (FAQ)</button>
+    <button type="button" data-scroll-to="contato" class="text-left py-2 text-[#6C7A74] hover:text-[#89A397] cursor-pointer">Localização & Contato</button>
+    <a
+      href={SITE_INFO.whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-4 px-6 py-3 text-center rounded-full bg-[#89A397] text-white font-medium flex items-center justify-center gap-2"
+    >
+      <Icon name="message-circle" size={18} />
+      Agendar pelo WhatsApp
+    </a>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const iconMenu = document.getElementById('mobile-icon-menu');
+  const iconClose = document.getElementById('mobile-icon-close');
+
+  const updateHeaderStyle = () => {
+    if (!header) return;
+    if (window.scrollY > 20) {
+      header.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+      header.classList.remove('bg-transparent', 'py-6');
+    } else {
+      header.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+      header.classList.add('bg-transparent', 'py-6');
+    }
+  };
+
+  window.addEventListener('scroll', updateHeaderStyle, { passive: true });
+  updateHeaderStyle();
+
+  const setMobileMenu = (open: boolean) => {
+    if (!mobileNav || !toggleBtn || !iconMenu || !iconClose) return;
+    mobileNav.classList.toggle('hidden', !open);
+    mobileNav.classList.toggle('flex', open);
+    iconMenu.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMobileMenu(!isOpen);
+  });
+
+  document.addEventListener('close-mobile-menu', () => {
+    setMobileMenu(false);
+  });
+</script>

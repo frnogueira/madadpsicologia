@@ -1,0 +1,37 @@
+---
+import logoImg from '../assets/images/madad_logo_1785683171674.jpg';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  variant?: 'light' | 'dark' | 'colored';
+  class?: string;
+}
+
+const { size = 'md', variant = 'colored', class: className = '' } = Astro.props;
+
+const sizeClasses = {
+  sm: 'w-9 h-9',
+  md: 'w-11 h-11',
+  lg: 'w-14 h-14',
+}[size];
+
+const variantClasses = {
+  colored: 'bg-[#89A397] text-white shadow-xs p-1',
+  dark: 'bg-white/10 text-white p-1',
+  light: 'bg-[#2C3330] text-[#89A397] p-1',
+}[variant];
+---
+
+<div
+  class={`rounded-xl flex items-center justify-center shrink-0 overflow-hidden transition-all duration-200 group-hover:scale-105 ${sizeClasses} ${variantClasses} ${className}`}
+>
+  <img
+    src={logoImg.src}
+    alt="Logo Madad Psicologia - Símbolo Om"
+    width={logoImg.width}
+    height={logoImg.height}
+    class="w-full h-full object-cover rounded-lg mix-blend-multiply contrast-125 brightness-95"
+    referrerpolicy="no-referrer"
+    onerror="this.style.display='none'"
+  />
+</div>

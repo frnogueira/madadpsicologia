@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section id="abordagem" class="py-24 px-6 bg-[#FAFAF8]">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal reveal-up">
+      <h2 class="text-3xl md:text-4xl font-serif text-[#2C3330] mb-4">A nossa forma de cuidar</h2>
+      <p class="text-[#5C6661] text-lg">
+        Praticidade, embasamento científico e adaptação à sua rotina e fase de vida.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Card 1: TCC -->
+      <div class="bg-white p-10 rounded-[2rem] shadow-sm border border-gray-100 hover:shadow-md transition-shadow reveal reveal-up">
+        <div class="w-14 h-14 rounded-2xl bg-[#E8F0ED] flex items-center justify-center text-[#89A397] mb-6">
+          <Icon name="brain" size={28} />
+        </div>
+        <h3 class="text-xl font-serif text-[#2C3330] mb-4">Terapia Cognitivo-Comportamental</h3>
+        <p class="text-[#5C6661] leading-relaxed">
+          A TCC é uma abordagem estruturada e focada no presente. Trabalhamos de forma colaborativa para identificar e transformar padrões de pensamentos e comportamentos que causam sofrimento. É uma terapia prática, ativa e baseada em evidências científicas.
+        </p>
+      </div>
+
+      <!-- Card 2: Público -->
+      <div
+        class="bg-white p-10 rounded-[2rem] shadow-sm border border-gray-100 hover:shadow-md transition-shadow reveal reveal-up"
+        style="transition-delay: 150ms;"
+      >
+        <div class="w-14 h-14 rounded-2xl bg-[#E5EEF2] flex items-center justify-center text-[#6A94A5] mb-6">
+          <Icon name="users" size={28} />
+        </div>
+        <h3 class="text-xl font-serif text-[#2C3330] mb-4">Para todas as fases</h3>
+        <p class="text-[#5C6661] leading-relaxed">
+          Oferecemos um cuidado especializado e cuidadosamente adaptado. Atendemos <strong>crianças, adolescentes e adultos</strong>, utilizando recursos lúdicos para os menores e estratégias maduras para os maiores, respeitando sempre a etapa de desenvolvimento de cada um.
+        </p>
+      </div>
+
+      <!-- Card 3: Formato -->
+      <div
+        class="bg-white p-10 rounded-[2rem] shadow-sm border border-gray-100 hover:shadow-md transition-shadow reveal reveal-up"
+        style="transition-delay: 300ms;"
+      >
+        <div class="w-14 h-14 rounded-2xl bg-[#F0EBE1] flex items-center justify-center text-[#A39274] mb-6">
+          <div class="flex gap-1 relative w-6 h-6">
+            <Icon name="map-pin" size={24} class="absolute -left-2 -top-1" />
+            <Icon name="video" size={24} class="absolute -right-2 top-1" />
+          </div>
+        </div>
+        <h3 class="text-xl font-serif text-[#2C3330] mb-4 mt-2">Flexibilidade no formato</h3>
+        <p class="text-[#5C6661] leading-relaxed">
+          A terapia precisa caber na sua vida. Por isso, você escolhe a modalidade que melhor se adapta à sua rotina: o conforto, a privacidade e a praticidade do <strong>atendimento on-line</strong>, ou o contato acolhedor do nosso <strong>consultório presencial</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

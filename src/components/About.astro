@@ -1,0 +1,47 @@
+---
+import { SITE_INFO } from '../data/site';
+---
+
+<section id="sobre" class="py-24 px-6 bg-white relative">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div class="relative reveal reveal-left">
+        <!-- Photo of Alyssandra Rebello -->
+        <div class="aspect-[4/5] rounded-[2rem] bg-[#E8F0ED] flex items-center justify-center relative overflow-hidden shadow-lg border border-stone-200/60 group">
+          <img
+            src={SITE_INFO.portraitSrc}
+            alt="Psicóloga Alyssandra Rebello - Madad Psicologia"
+            width="1024"
+            height="1024"
+            loading="eager"
+            decoding="async"
+            class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            referrerpolicy="no-referrer"
+          />
+
+          <!-- Info Card Badge -->
+          <div class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-md border border-white/80">
+            <p class="text-xs text-[#5C6661] font-semibold tracking-wider uppercase mb-0.5">Responsável Técnica</p>
+            <p class="text-lg font-serif font-medium text-[#2C3330]">{SITE_INFO.psychologistName}</p>
+            <p class="text-xs text-[#89A397] font-semibold tracking-wide">Psicóloga Clínica • {SITE_INFO.crp}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-right" style="transition-delay: 150ms;">
+        <h2 class="text-3xl md:text-4xl font-serif text-[#2C3330] mb-6">Sobre a Madad Psicologia</h2>
+        <div class="space-y-6 text-[#5C6661] text-lg leading-relaxed">
+          <p>
+            Acreditamos que iniciar a terapia é, antes de tudo, um grande ato de coragem e autocuidado. Foi com esse propósito que a <strong>Madad Psicologia</strong> nasceu: para ser um refúgio de escuta atenta, ética e totalmente livre de julgamentos.
+          </p>
+          <p>
+            Guiada pela psicóloga clínica <strong>{SITE_INFO.psychologistName}</strong>, nossa missão é caminhar ao seu lado. Buscamos ajudar você a compreender suas emoções com mais clareza, desenvolver habilidades práticas para lidar com os desafios do dia a dia e construir relações muito mais saudáveis e significativas.
+          </p>
+          <p>
+            Aqui, cada paciente é único. Respeitamos profundamente a sua história, a sua singularidade e o seu próprio tempo de transformação.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

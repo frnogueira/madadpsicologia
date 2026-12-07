@@ -1,0 +1,6 @@
+{
+  "name": "Madad Psicologia",
+  "description": "Landing page oficial da clínica Madad Psicologia, guiada por Alyssandra Rebello (CRP-03/32119).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
