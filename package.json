@@ -35,9 +35,9 @@
     "wrangler": "^4.171.1"
   },
   "allowScripts": {
-    "@google/genai@2.32.0": true,
-    "protobufjs@7.6.6": true,
-    "workerd@1.20261203.1": true,
-    "esbuild@0.28.2": true
+    "esbuild": true,
+    "workerd": true,
+    "protobufjs": true,
+    "@google/genai": true
   }
 }
