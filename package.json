@@ -32,13 +32,12 @@
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.3",
     "wrangler": "^4.171.1"
   },
   "allowScripts": {
     "@google/genai@2.32.0": true,
     "protobufjs@7.6.6": true,
-    "esbuild@0.28.2": true,
-    "workerd@1.20261203.1": true
+    "workerd@1.20261203.1": true,
+    "esbuild@0.25.12": true
   }
 }
