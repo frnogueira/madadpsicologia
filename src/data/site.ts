@@ -15,7 +15,7 @@ export const SITE_INFO = {
     'https://wa.me/5571996891800?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Madad%20Psicologia.',
   whatsappFaqLink:
     'https://wa.me/5571996891800?text=Ol%C3%A1%2C%20Psic%C3%B3loga%20Alyssandra!%20Tenho%20uma%20d%C3%BAvida%20que%20n%C3%A3o%20encontrei%20no%20FAQ%20do%20site.',
-  email: 'madadpsicologia@gmail.com',
+  email: 'contato@madadpsicologia.psc.br',
   portraitSrc: '/assets/aistudio/alyssandra_dd586ba9.webp',
   instagrams: [
     {
