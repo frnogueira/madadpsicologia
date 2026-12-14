@@ -1,5 +1,5 @@
 {
-	"pid": 42084,
+	"pid": 1812,
 	"port": 3000,
 	"url": "http://localhost:3000",
 	"urls": {
@@ -7,14 +7,16 @@
 			"http://localhost:3000/"
 		],
 		"network": [
+			"http://10.5.0.2:3000/",
 			"http://54.232.189.113:3000/",
-			"http://192.168.0.22:3000/"
+			"http://192.168.0.12:3000/"
 		],
 		"networkInterfaceNames": [
+			"NordLynx",
 			"Topaz Loopback",
 			"Wi-Fi"
 		]
 	},
 	"background": false,
-	"startedAt": "2026-12-07T23:01:48.294Z"
+	"startedAt": "2026-12-14T01:46:28.447Z"
 }
